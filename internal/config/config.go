@@ -46,6 +46,12 @@ type Notifications struct {
 		Enabled  bool   `env:"KAVENEGAR_ENABLED" envDefault:"true" koanf:"enabled"`
 		Priority int    `env:"KAVENEGAR_PRIORITY" envDefault:"1" koanf:"priority"`
 	} `koanf:"kavenegar"`
+	Farazsms struct {
+		ApiKey     string `env:"FARAZSMS_API_KEY" koanf:"apikey"`
+		LineNumber string `env:"FARAZSMS_LINE_NUMBER" koanf:"line_number"`
+		Enabled    bool   `env:"FARAZSMS_ENABLED" envDefault:"false" koanf:"enabled"`
+		Priority   int    `env:"FARAZSMS_PRIORITY" envDefault:"6" koanf:"priority"`
+	} `koanf:"farazsms"`
 	Email struct {
 		Host     string `env:"EMAIL_HOST" koanf:"host"`
 		Port     string `env:"EMAIL_PORT" koanf:"port"`

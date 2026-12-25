@@ -22,6 +22,11 @@ iris:
       api_token: ""
       sender: ""
       priority: 1
+    farazsms:
+      enabled: false
+      apikey: ""
+      line_number: ""
+      priority: 6
     email:
       host: ""
       port: ""
