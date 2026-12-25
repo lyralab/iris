@@ -5,7 +5,7 @@ Iris is a comprehensive alert management and notification system designed to rec
 ## Features
 
 - **Alert Management**: Receive, store, and manage alerts from AlertManager
-- **Multi-Channel Notifications**: Support for SMS (Kavenegar, Smsir) 
+- **Multi-Channel Notifications**: Support for SMS (Kavenegar, Smsir, Faraz SMS)
 - **User & Role Management**: Complete RBAC (Role-Based Access Control) system
 - **Group Management**: Organize users into groups for efficient alert routing
 - **Web Dashboard**: React-based web interface for monitoring and managing alerts
@@ -76,6 +76,27 @@ The application automatically runs migrations on startup.
 - Verify API tokens are correct
 - Check scheduler configuration
 - Review application logs for errors
+
+### Faraz SMS
+
+Faraz SMS is an SMS notification provider. Enable it in configuration and supply an API key plus the sending line number.
+
+- Website: https://farazsms.com
+- API docs: https://docs.farazsms.com
+- Base URL: `https://api.farazsms.com`
+- Authentication header: `Api-Key`
+
+YAML (`notifications.farazsms`):
+
+```yaml
+farazsms:
+  enabled: false
+  apikey: ""
+  line_number: ""
+  priority: 6
+```
+
+Environment variables: `FARAZSMS_API_KEY`, `FARAZSMS_LINE_NUMBER`, `FARAZSMS_ENABLED`, `FARAZSMS_PRIORITY`.
 
 ### Web Interface Can't Connect to API
 

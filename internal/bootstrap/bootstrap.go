@@ -16,6 +16,7 @@ import (
 	"github.com/root-ali/iris/pkg/notifications"
 	"github.com/root-ali/iris/pkg/notifications/asiatech"
 	"github.com/root-ali/iris/pkg/notifications/bale"
+	"github.com/root-ali/iris/pkg/notifications/farazsms"
 	"github.com/root-ali/iris/pkg/notifications/kavenegar"
 	"github.com/root-ali/iris/pkg/notifications/mail"
 	"github.com/root-ali/iris/pkg/notifications/mattermost"
@@ -137,6 +138,24 @@ func Init(cfg *config.Config) (*App, error) {
 		}
 	} else {
 		deactiveProviders = append(deactiveProviders, "Kavenegar")
+	}
+
+	// farazsms notification provider
+	if cfg.Notifications.Farazsms.Enabled {
+		farazsmsSvc := farazsms.NewFarazsmsService(
+			cfg.Notifications.Farazsms.ApiKey,
+			cfg.Notifications.Farazsms.LineNumber,
+			cfg.Notifications.Farazsms.Priority,
+			logger,
+		)
+		allServices = append(allServices, farazsmsSvc)
+		if v, err := farazsmsSvc.Verify(); err != nil {
+			logger.Errorw("farazsms verify failed", "error", err)
+		} else {
+			logger.Infow("farazsms verified", "response", v)
+		}
+	} else {
+		deactiveProviders = append(deactiveProviders, "Farazsms")
 	}
 
 	// telegram notification provider

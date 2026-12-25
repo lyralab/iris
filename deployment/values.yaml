@@ -77,6 +77,10 @@ configMap:
             enabled: true
             sender: ""
             priority: 1
+          farazsms:
+            enabled: false
+            line_number: ""
+            priority: 6
           email:
             host: ""
             port: ""
@@ -164,6 +168,9 @@ secretEnv:
   - name: IRIS_NOTIFICATION_KAVENEGAR_API_TOKEN
     secret: iris
     key: kavenegar-api-token
+  - name: IRIS_NOTIFICATION_FARAZSMS_API_KEY
+    secret: iris
+    key: farazsms-api-key
 
 # This is to setup the liveness and readiness probes
 livenessProbe:
